@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/endo-H/Desktop/index.html# -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俺の家、楽しすぎて帰れなくなっても知らないぞ？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./俺の家、楽しすぎて帰れなくなっても知らないぞ？_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --navy-mid: #111827;
+    --navy-light: #1a2640;
+    --orange: #ff6b1a;
+    --orange-glow: #ff8c42;
+    --orange-light: #ffaa6e;
+    --turquoise: #00d4c8;
+    --turquoise-glow: #00f5e9;
+    --white: #f0f4ff;
+    --white-dim: rgba(240,244,255,0.7);
+    --card-bg: rgba(26, 38, 64, 0.85);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--navy);
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ============================
+     NOISE TEXTURE OVERLAY
+  ============================ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ============================
+     HERO SECTION
+  ============================ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+
+  /* Radial glow backgrounds */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120vw;
+    height: 70vh;
+    background: radial-gradient(ellipse at center top, rgba(255,107,26,0.22) 0%, rgba(0,212,200,0.08) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--navy));
+    pointer-events: none;
+  }
+
+  /* Animated star dots */
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Horizontal scan line */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--turquoise), transparent);
+    animation: scan 6s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100%; }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange), var(--turquoise));
+    color: var(--navy);
+    font-weight: 900;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 5vw, 3.2rem);
+    line-height: 1.25;
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+  .hero-title .warning {
+    color: var(--orange);
+    display: block;
+  }
+  .hero-title .main {
+    color: var(--white);
+    display: block;
+    font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+    margin-top: 8px;
+  }
+
+  /* Big decorative text */
+  .hero-deco {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 15rem);
+    color: rgba(255,107,26,0.07);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+
+  .hero-sub {
+    color: var(--white-dim);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    max-width: 560px;
+    margin: 20px auto 40px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange) 0%, #e05500 100%);
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    letter-spacing: 0.06em;
+    padding: 18px 44px;
+    border-radius: 4px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 40px rgba(255,107,26,0.4), 0 4px 20px rgba(0,0,0,0.4);
+    animation: fadeDown 1.1s ease 0.3s both;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cta-btn:hover { 
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 60px rgba(255,107,26,0.6), 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .cta-btn:hover::before { opacity: 1; }
+
+  /* Ticket perforations */
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1px;
+    background: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(255,255,255,0.2) 6px, rgba(255,255,255,0.2) 8px);
+    pointer-events: none;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    animation: fadeDown 1.3s ease 0.5s both;
+    opacity: 0.5;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--turquoise);
+    border-bottom: 2px solid var(--turquoise);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translate(0,0); }
+    50% { transform: rotate(45deg) translate(4px, 4px); }
+  }
+
+  /* ============================
+     SECTION BASE
+  ============================ */
+  section {
+    padding: 80px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-title span { color: var(--orange); }
+
+  /* ============================
+     CONCEPT SECTION
+  ============================ */
+  .concept-section {
+    position: relative;
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+    border: 1px solid rgba(0,212,200,0.15);
+  }
+  @media (max-width: 600px) {
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+
+  .concept-cell {
+    background: var(--navy-light);
+    padding: 32px 28px;
+    border: 1px solid rgba(0,212,200,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .concept-cell:hover { background: rgba(26,38,64,0.95); }
+  .concept-cell::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 12px; right: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(255,107,26,0.06);
+    line-height: 1;
+  }
+  .concept-cell h3 {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--turquoise);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .concept-cell p {
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    line-height: 1.8;
+  }
+
+  /* ============================
+     ACTIVITY SECTION
+  ============================ */
+  .activity-section { padding-top: 60px; }
+
+  /* Tab nav */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(255,107,26,0.15);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    background: none;
+    border: none;
+    color: var(--white-dim);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 14px 20px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    position: relative;
+    transition: color 0.25s;
+    white-space: nowrap;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .tab-btn.active { color: var(--orange); }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-btn:hover { color: var(--orange-light); }
+
+  /* Stage indicator */
+  .stage-indicator {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--turquoise);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stage-indicator::before {
+    content: '';
+    display: block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--turquoise);
+    box-shadow: 0 0 10px var(--turquoise);
+    animation: pulse-dot 1.5s ease infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Activity cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  }
+
+  .activity-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(0,212,200,0.1);
+    border-radius: 8px;
+    padding: 20px 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .activity-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,107,26,0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .activity-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--orange), var(--turquoise));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .activity-card:hover {
+    transform: translateY(-6px) scale(1.04);
+    border-color: transparent;
+    box-shadow: 0 0 30px rgba(255,107,26,0.35), 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .activity-card:hover::before { opacity: 1; }
+  .activity-card:hover::after { opacity: 1; }
+  .activity-card:hover .card-img-wrap { box-shadow: 0 0 20px rgba(0,212,200,0.5); }
+
+  .card-img-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(0,212,200,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    flex-shrink: 0;
+  }
+  .card-img-wrap img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+    /* Pictogram placeholder style */
+    filter: invert(1) sepia(1) saturate(0) brightness(2);
+  }
+
+  /* SVG pictogram placeholder shown when image is missing */
+  .card-img-wrap .placeholder-svg {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+
+  /* ============================
+     SCHEDULE SECTION
+  ============================ */
+  .schedule-section {
+    background: var(--navy-mid);
+    max-width: 100%;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .schedule-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(255,107,26,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(0,212,200,0.06) 0%, transparent 50%);
+  }
+  .schedule-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+  @media (max-width: 768px) {
+    .timeline { flex-direction: column; }
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 44px; right: 44px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--turquoise), var(--orange));
+  }
+  @media (max-width: 768px) {
+    .timeline::before {
+      top: 44px; bottom: 44px;
+      left: 44px; right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, var(--orange), var(--turquoise), var(--orange));
+    }
+  }
+
+  .timeline-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+  }
+  @media (max-width: 768px) {
+    .timeline-item {
+      flex-direction: row;
+      text-align: left;
+      padding: 0 0 40px 80px;
+    }
+  }
+
+  .timeline-dot {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px currentColor;
+  }
+  @media (max-width: 768px) {
+    .timeline-dot {
+      position: absolute;
+      left: 18px; top: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  .timeline-item:nth-child(1) .timeline-dot { background: var(--orange); color: rgba(255,107,26,0.4); }
+  .timeline-item:nth-child(2) .timeline-dot { background: linear-gradient(135deg, var(--orange), var(--turquoise)); color: rgba(0,212,200,0.3); }
+  .timeline-item:nth-child(3) .timeline-dot { background: var(--turquoise); color: rgba(0,212,200,0.4); }
+
+  .timeline-content {}
+  .timeline-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .timeline-name {
+    font-weight: 900;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .timeline-desc {
+    font-size: 0.82rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+  .timeline-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    justify-content: center;
+  }
+  @media (max-width: 768px) {
+    .timeline-tags { justify-content: flex-start; }
+  }
+  .timeline-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: rgba(255,107,26,0.15);
+    color: var(--orange);
+    border: 1px solid rgba(255,107,26,0.3);
+  }
+  .timeline-tag.teal {
+    background: rgba(0,212,200,0.1);
+    color: var(--turquoise);
+    border-color: rgba(0,212,200,0.3);
+  }
+
+  /* ============================
+     INFO SECTION
+  ============================ */
+  .info-section {
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .info-card {
+    max-width: 600px;
+    margin: 40px auto 0;
+    background: var(--navy-light);
+    border: 1px solid rgba(0,212,200,0.15);
+    border-radius: 12px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(0,212,200,0.08), transparent 60%);
+  }
+
+  .info-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 500px) {
+    .info-contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 16px;
+    border-radius: 8px;
+    border: 2px solid;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: none;
+  }
+  .contact-btn.line {
+    border-color: rgba(0,212,200,0.4);
+    color: var(--turquoise);
+  }
+  .contact-btn.line:hover {
+    background: rgba(0,212,200,0.1);
+    box-shadow: 0 0 20px rgba(0,212,200,0.2);
+    transform: translateY(-2px);
+  }
+  .contact-btn.insta {
+    border-color: rgba(255,107,26,0.4);
+    color: var(--orange);
+  }
+  .contact-btn.insta:hover {
+    background: rgba(255,107,26,0.1);
+    box-shadow: 0 0 20px rgba(255,107,26,0.2);
+    transform: translateY(-2px);
+  }
+  .contact-btn-icon {
+    font-size: 1.8rem;
+  }
+
+  .info-note {
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    font-size: 0.8rem;
+    color: var(--white-dim);
+    line-height: 1.9;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+  }
+
+  /* ============================
+     FOOTER
+  ============================ */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.75rem;
+    color: rgba(240,244,255,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ============================
+     SCROLL ANIMATION
+  ============================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ============================
+     KEYFRAMES
+  ============================ */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Horizontal divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,200,0.3), transparent);
+    margin: 0;
+  }
+
+  /* Number counter badges */
+  .cat-count {
+    display: inline-block;
+    background: rgba(255,107,26,0.15);
+    color: var(--orange);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================
+     HERO
+============================ -->
+<div class="hero" id="top">
+  <div class="stars" id="starsContainer"><div class="star" style="width: 3.13984px; height: 3.13984px; left: 99.1201%; top: 11.3129%; background: rgb(0, 212, 200); --d: 3.8495s; --delay: 1.03136s;"></div><div class="star" style="width: 2.15586px; height: 2.15586px; left: 99.9013%; top: 29.147%; background: rgb(255, 107, 26); --d: 5.43908s; --delay: 0.348495s;"></div><div class="star" style="width: 3.94327px; height: 3.94327px; left: 61.506%; top: 78.4208%; background: rgb(240, 244, 255); --d: 4.43415s; --delay: 2.71566s;"></div><div class="star" style="width: 3.61288px; height: 3.61288px; left: 12.6137%; top: 51.6022%; background: rgb(0, 212, 200); --d: 3.40837s; --delay: 3.95306s;"></div><div class="star" style="width: 2.38771px; height: 2.38771px; left: 37.1275%; top: 24.2899%; background: rgb(0, 212, 200); --d: 3.31209s; --delay: 2.88102s;"></div><div class="star" style="width: 2.29327px; height: 2.29327px; left: 11.9934%; top: 41.015%; background: rgb(0, 212, 200); --d: 3.23956s; --delay: 2.93673s;"></div><div class="star" style="width: 3.94557px; height: 3.94557px; left: 38.0726%; top: 19.8204%; background: rgb(0, 212, 200); --d: 2.5623s; --delay: 2.89349s;"></div><div class="star" style="width: 3.32037px; height: 3.32037px; left: 86.7636%; top: 5.02%; background: rgb(255, 107, 26); --d: 4.56068s; --delay: 1.68501s;"></div><div class="star" style="width: 1.19875px; height: 1.19875px; left: 67.4069%; top: 40.2743%; background: rgb(0, 212, 200); --d: 2.9671s; --delay: 2.3817s;"></div><div class="star" style="width: 2.3077px; height: 2.3077px; left: 93.6523%; top: 51.9397%; background: rgb(0, 212, 200); --d: 4.67341s; --delay: 1.65857s;"></div><div class="star" style="width: 1.60862px; height: 1.60862px; left: 84.1642%; top: 99.361%; background: rgb(0, 212, 200); --d: 4.87329s; --delay: 1.76394s;"></div><div class="star" style="width: 1.21629px; height: 1.21629px; left: 40.487%; top: 46.6875%; background: rgb(240, 244, 255); --d: 4.58015s; --delay: 1.89816s;"></div><div class="star" style="width: 3.60219px; height: 3.60219px; left: 95.7743%; top: 49.3973%; background: rgb(240, 244, 255); --d: 4.77583s; --delay: 1.27816s;"></div><div class="star" style="width: 2.19686px; height: 2.19686px; left: 76.9495%; top: 49.646%; background: rgb(240, 244, 255); --d: 4.7244s; --delay: 3.3187s;"></div><div class="star" style="width: 2.41438px; height: 2.41438px; left: 6.20695%; top: 62.9099%; background: rgb(240, 244, 255); --d: 5.46918s; --delay: 1.49526s;"></div><div class="star" style="width: 1.28084px; height: 1.28084px; left: 93.293%; top: 14.252%; background: rgb(240, 244, 255); --d: 5.50316s; --delay: 0.479193s;"></div><div class="star" style="width: 3.70502px; height: 3.70502px; left: 42.9556%; top: 70.5743%; background: rgb(0, 212, 200); --d: 4.53382s; --delay: 0.826647s;"></div><div class="star" style="width: 3.63892px; height: 3.63892px; left: 91.7859%; top: 45.0093%; background: rgb(255, 107, 26); --d: 4.54109s; --delay: 0.379252s;"></div><div class="star" style="width: 1.85175px; height: 1.85175px; left: 38.4153%; top: 86.0787%; background: rgb(240, 244, 255); --d: 5.8272s; --delay: 1.41622s;"></div><div class="star" style="width: 3.73477px; height: 3.73477px; left: 84.7483%; top: 0.749602%; background: rgb(0, 212, 200); --d: 3.57815s; --delay: 2.51071s;"></div><div class="star" style="width: 1.65711px; height: 1.65711px; left: 10.8964%; top: 38.2111%; background: rgb(240, 244, 255); --d: 3.00308s; --delay: 2.94651s;"></div><div class="star" style="width: 1.28869px; height: 1.28869px; left: 6.59008%; top: 13.2892%; background: rgb(255, 107, 26); --d: 3.79469s; --delay: 2.21744s;"></div><div class="star" style="width: 1.35488px; height: 1.35488px; left: 32.7367%; top: 89.4115%; background: rgb(255, 107, 26); --d: 2.65833s; --delay: 2.4584s;"></div><div class="star" style="width: 2.4341px; height: 2.4341px; left: 31.35%; top: 95.6149%; background: rgb(240, 244, 255); --d: 5.73788s; --delay: 1.32415s;"></div><div class="star" style="width: 2.42084px; height: 2.42084px; left: 12.4236%; top: 40.856%; background: rgb(240, 244, 255); --d: 4.43999s; --delay: 0.165773s;"></div><div class="star" style="width: 3.62307px; height: 3.62307px; left: 59.0817%; top: 65.2197%; background: rgb(255, 107, 26); --d: 3.48173s; --delay: 1.52947s;"></div><div class="star" style="width: 2.17693px; height: 2.17693px; left: 37.6966%; top: 80.6707%; background: rgb(240, 244, 255); --d: 4.75376s; --delay: 3.4971s;"></div><div class="star" style="width: 1.73172px; height: 1.73172px; left: 59.1857%; top: 25.6062%; background: rgb(255, 107, 26); --d: 4.97002s; --delay: 1.94483s;"></div><div class="star" style="width: 2.80382px; height: 2.80382px; left: 16.3426%; top: 31.0048%; background: rgb(255, 107, 26); --d: 4.35669s; --delay: 1.41352s;"></div><div class="star" style="width: 2.37416px; height: 2.37416px; left: 81.2354%; top: 95.1903%; background: rgb(240, 244, 255); --d: 5.79802s; --delay: 3.62934s;"></div><div class="star" style="width: 1.74457px; height: 1.74457px; left: 68.257%; top: 5.41206%; background: rgb(240, 244, 255); --d: 3.32832s; --delay: 3.60791s;"></div><div class="star" style="width: 3.79296px; height: 3.79296px; left: 10.7869%; top: 58.6483%; background: rgb(255, 107, 26); --d: 2.36389s; --delay: 0.954737s;"></div><div class="star" style="width: 3.90742px; height: 3.90742px; left: 74.2353%; top: 91.4266%; background: rgb(255, 107, 26); --d: 5.66387s; --delay: 3.15149s;"></div><div class="star" style="width: 3.71985px; height: 3.71985px; left: 40.6801%; top: 46.1435%; background: rgb(0, 212, 200); --d: 2.72234s; --delay: 1.50224s;"></div><div class="star" style="width: 3.00077px; height: 3.00077px; left: 20.0035%; top: 6.87085%; background: rgb(0, 212, 200); --d: 3.55553s; --delay: 0.725397s;"></div><div class="star" style="width: 1.30814px; height: 1.30814px; left: 44.3107%; top: 56.2352%; background: rgb(255, 107, 26); --d: 3.00905s; --delay: 3.29327s;"></div><div class="star" style="width: 1.98874px; height: 1.98874px; left: 83.8094%; top: 43.1929%; background: rgb(255, 107, 26); --d: 2.33654s; --delay: 2.80249s;"></div><div class="star" style="width: 1.86656px; height: 1.86656px; left: 96.5093%; top: 32.5609%; background: rgb(240, 244, 255); --d: 2.56379s; --delay: 0.900963s;"></div><div class="star" style="width: 1.92357px; height: 1.92357px; left: 58.9995%; top: 90.2733%; background: rgb(240, 244, 255); --d: 5.94925s; --delay: 1.2903s;"></div><div class="star" style="width: 2.60645px; height: 2.60645px; left: 22.2243%; top: 14.8841%; background: rgb(0, 212, 200); --d: 5.6272s; --delay: 0.212215s;"></div><div class="star" style="width: 2.54274px; height: 2.54274px; left: 10.7707%; top: 62.5825%; background: rgb(0, 212, 200); --d: 2.57796s; --delay: 3.07463s;"></div><div class="star" style="width: 3.2015px; height: 3.2015px; left: 61.0536%; top: 30.36%; background: rgb(0, 212, 200); --d: 2.33331s; --delay: 3.31927s;"></div><div class="star" style="width: 2.54944px; height: 2.54944px; left: 55.1972%; top: 69.6341%; background: rgb(240, 244, 255); --d: 4.27287s; --delay: 3.95893s;"></div><div class="star" style="width: 3.29952px; height: 3.29952px; left: 82.627%; top: 75.6658%; background: rgb(0, 212, 200); --d: 2.79559s; --delay: 3.85251s;"></div><div class="star" style="width: 1.25883px; height: 1.25883px; left: 8.13004%; top: 76.6033%; background: rgb(255, 107, 26); --d: 5.2101s; --delay: 2.20032s;"></div><div class="star" style="width: 1.02061px; height: 1.02061px; left: 82.6055%; top: 91.195%; background: rgb(0, 212, 200); --d: 3.09706s; --delay: 3.64598s;"></div><div class="star" style="width: 3.90222px; height: 3.90222px; left: 83.0952%; top: 52.596%; background: rgb(240, 244, 255); --d: 4.43236s; --delay: 3.55605s;"></div><div class="star" style="width: 2.81684px; height: 2.81684px; left: 45.488%; top: 50.3666%; background: rgb(255, 107, 26); --d: 3.61727s; --delay: 1.94089s;"></div><div class="star" style="width: 2.80763px; height: 2.80763px; left: 78.45%; top: 70.915%; background: rgb(0, 212, 200); --d: 3.6183s; --delay: 3.4793s;"></div><div class="star" style="width: 2.83228px; height: 2.83228px; left: 1.90294%; top: 36.3031%; background: rgb(255, 107, 26); --d: 2.6163s; --delay: 2.55087s;"></div><div class="star" style="width: 2.50986px; height: 2.50986px; left: 59.6894%; top: 82.1594%; background: rgb(255, 107, 26); --d: 3.00104s; --delay: 2.95403s;"></div><div class="star" style="width: 3.37699px; height: 3.37699px; left: 72.5209%; top: 31.408%; background: rgb(240, 244, 255); --d: 4.14095s; --delay: 3.40467s;"></div><div class="star" style="width: 2.83272px; height: 2.83272px; left: 22.4788%; top: 53.2331%; background: rgb(240, 244, 255); --d: 3.06281s; --delay: 2.0165s;"></div><div class="star" style="width: 3.61461px; height: 3.61461px; left: 9.98066%; top: 83.3934%; background: rgb(0, 212, 200); --d: 3.44307s; --delay: 3.00457s;"></div><div class="star" style="width: 1.4241px; height: 1.4241px; left: 91.1242%; top: 42.348%; background: rgb(0, 212, 200); --d: 4.79627s; --delay: 0.10565s;"></div><div class="star" style="width: 1.77456px; height: 1.77456px; left: 18.6375%; top: 30.3174%; background: rgb(255, 107, 26); --d: 5.84913s; --delay: 1.87993s;"></div><div class="star" style="width: 1.56396px; height: 1.56396px; left: 46.5745%; top: 10.4707%; background: rgb(0, 212, 200); --d: 4.26712s; --delay: 0.137388s;"></div><div class="star" style="width: 1.21607px; height: 1.21607px; left: 7.18231%; top: 95.4973%; background: rgb(0, 212, 200); --d: 2.64695s; --delay: 3.24554s;"></div><div class="star" style="width: 1.82045px; height: 1.82045px; left: 76.0252%; top: 26.506%; background: rgb(240, 244, 255); --d: 2.75171s; --delay: 0.873353s;"></div><div class="star" style="width: 2.49836px; height: 2.49836px; left: 88.0283%; top: 84.8495%; background: rgb(240, 244, 255); --d: 4.1603s; --delay: 1.96537s;"></div><div class="star" style="width: 2.40601px; height: 2.40601px; left: 99.5719%; top: 13.455%; background: rgb(240, 244, 255); --d: 3.10014s; --delay: 0.896202s;"></div><div class="star" style="width: 1.65467px; height: 1.65467px; left: 94.5029%; top: 94.8802%; background: rgb(0, 212, 200); --d: 2.99078s; --delay: 1.44978s;"></div><div class="star" style="width: 3.57186px; height: 3.57186px; left: 10.7737%; top: 5.13521%; background: rgb(0, 212, 200); --d: 5.0169s; --delay: 3.73844s;"></div><div class="star" style="width: 2.76749px; height: 2.76749px; left: 3.15471%; top: 28.8048%; background: rgb(0, 212, 200); --d: 4.76609s; --delay: 3.89147s;"></div><div class="star" style="width: 2.96709px; height: 2.96709px; left: 35.928%; top: 21.7874%; background: rgb(0, 212, 200); --d: 2.63724s; --delay: 0.558139s;"></div><div class="star" style="width: 3.31223px; height: 3.31223px; left: 7.62854%; top: 35.4017%; background: rgb(255, 107, 26); --d: 3.14734s; --delay: 1.7701s;"></div><div class="star" style="width: 1.07976px; height: 1.07976px; left: 38.6738%; top: 86.0384%; background: rgb(0, 212, 200); --d: 2.79464s; --delay: 1.36803s;"></div><div class="star" style="width: 3.91597px; height: 3.91597px; left: 31.0836%; top: 3.52597%; background: rgb(240, 244, 255); --d: 2.89672s; --delay: 3.06203s;"></div><div class="star" style="width: 1.41214px; height: 1.41214px; left: 57.9129%; top: 13.3511%; background: rgb(240, 244, 255); --d: 2.11323s; --delay: 0.614058s;"></div><div class="star" style="width: 1.51346px; height: 1.51346px; left: 14.5464%; top: 79.1785%; background: rgb(255, 107, 26); --d: 2.26096s; --delay: 2.48976s;"></div><div class="star" style="width: 1.48287px; height: 1.48287px; left: 71.1171%; top: 31.3569%; background: rgb(0, 212, 200); --d: 4.62186s; --delay: 0.462167s;"></div><div class="star" style="width: 2.91457px; height: 2.91457px; left: 85.6899%; top: 57.67%; background: rgb(240, 244, 255); --d: 2.06488s; --delay: 0.747229s;"></div><div class="star" style="width: 2.37781px; height: 2.37781px; left: 33.3978%; top: 41.6014%; background: rgb(0, 212, 200); --d: 4.25822s; --delay: 2.03698s;"></div><div class="star" style="width: 3.08239px; height: 3.08239px; left: 41.4434%; top: 1.23093%; background: rgb(0, 212, 200); --d: 5.82496s; --delay: 3.87665s;"></div><div class="star" style="width: 2.27483px; height: 2.27483px; left: 17.4924%; top: 74.0284%; background: rgb(240, 244, 255); --d: 4.58683s; --delay: 3.82809s;"></div><div class="star" style="width: 3.13682px; height: 3.13682px; left: 56.561%; top: 15.7006%; background: rgb(255, 107, 26); --d: 4.89628s; --delay: 0.425954s;"></div><div class="star" style="width: 1.60801px; height: 1.60801px; left: 13.9431%; top: 39.1959%; background: rgb(0, 212, 200); --d: 2.52178s; --delay: 3.26425s;"></div><div class="star" style="width: 2.58726px; height: 2.58726px; left: 63.4456%; top: 43.1%; background: rgb(240, 244, 255); --d: 4.13241s; --delay: 2.83859s;"></div><div class="star" style="width: 1.25017px; height: 1.25017px; left: 2.6615%; top: 42.3368%; background: rgb(255, 107, 26); --d: 3.39131s; --delay: 1.82478s;"></div><div class="star" style="width: 2.92989px; height: 2.92989px; left: 56.5526%; top: 12.4753%; background: rgb(0, 212, 200); --d: 5.25307s; --delay: 3.01908s;"></div></div>
+  <div class="scan-line"></div>
+  <div class="hero-deco">SUMMER</div>
+
+  <div class="hero-badge">⚡ WARNING ⚡</div>
+
+  <h1 class="hero-title">
+    <span class="warning">【警告】俺の家、楽しすぎて<br>帰れなくなっても知らないぞ？</span>
+    <span class="main">アウトドアから秘密基地パーティーまで。<br>今年の夏休み、全部ここで完結。</span>
+  </h1>
+
+  <p class="hero-sub">
+    圧倒的な広さ・圧倒的な設備・圧倒的な種目数。<br>
+    ここに来たら最後、帰りたくなくなる。<br>
+    今すぐ参戦を決めろ。
+  </p>
+
+  <a href="file:///C:/Users/endo-H/Desktop/index.html#schedule" class="cta-btn">🎟 開催予定・アクセスを確認する</a>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================
+     CONCEPT
+============================ -->
+<section class="concept-section">
+  <div class="section-label reveal visible">STAGE AREA MAP</div>
+  <h2 class="section-title reveal reveal-delay-1 visible">
+    俺の家の<span>ポテンシャル</span>、<br>全部見せてやる。
+  </h2>
+  <p class="reveal reveal-delay-2 visible" style="color:var(--white-dim); font-size:0.95rem; max-width:580px; line-height:1.9;">
+    外はガチ球技から焼肉・花火まで。<br>
+    中は筋トレ・格闘技から深夜カジノまで。<br>
+    飽きる余地が存在しない。
+  </p>
+
+  <div class="concept-grid reveal reveal-delay-3 visible">
+    <div class="concept-cell" data-num="01">
+      <h3>🌤 外エリア — スポーツ＆アウトドア</h3>
+      <p>圧倒的な広さを誇る庭でガチ球技からチル系まで何でもOK。セグウェイもある。</p>
+    </div>
+    <div class="concept-cell" data-num="02">
+      <h3>🔥 外エリア — BBQ＆ナイトアウト</h3>
+      <p>夕方は焼肉に切り替え、日が落ちたら花火。空の下で食べるアイスは格別。</p>
+    </div>
+    <div class="concept-cell" data-num="03">
+      <h3>💪 室内エリア — トレーニングルーム</h3>
+      <p>懸垂バー・ダンベル・ボクシングセット完備。汗をかき切ってからパーティーへ。</p>
+    </div>
+    <div class="concept-cell" data-num="04">
+      <h3>🌙 室内エリア — 秘密基地パーティー</h3>
+      <p>卓球台・カジノセット・PCゲーム・クラブ照明。寝落ちOKの無限パーティー空間。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================
+     ACTIVITY
+============================ -->
+<section class="activity-section">
+  <div class="section-label reveal visible">FESTIVAL LINEUP</div>
+  <h2 class="section-title reveal reveal-delay-1 visible">全<span>アクティビティ</span>一覧</h2>
+  <p class="reveal reveal-delay-2 visible" style="color:var(--white-dim);font-size:0.9rem;margin-bottom:0;">ステージを切り替えてチェック ↓</p>
+
+  <nav class="tab-nav reveal reveal-delay-2 visible" role="tablist">
+    <button class="tab-btn" data-tab="sports" role="tab">
+      🏃 外・ガチ球技<span class="cat-count">12</span>
+    </button>
+    <button class="tab-btn active" data-tab="outdoor" role="tab">
+      🎉 外・エンタメ<span class="cat-count">10</span>
+    </button>
+    <button class="tab-btn" data-tab="training" role="tab">
+      💪 室内・トレ<span class="cat-count">5</span>
+    </button>
+    <button class="tab-btn" data-tab="party" role="tab">
+      🌙 室内・パーティー<span class="cat-count">9</span>
+    </button>
+  </nav>
+
+  <!-- SPORTS -->
+  <div class="tab-panel" id="tab-sports">
+    <div class="stage-indicator">STAGE A — OUTDOOR SPORTS</div>
+    <div class="cards-grid" id="grid-sports"><div class="activity-card reveal visible" style="transition-delay: 0s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/soccer.png" alt="サッカー" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="8" r="4" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="12" x2="22" y2="26"></line>
+    <line x1="14" y1="16" x2="30" y2="16"></line>
+    <line x1="22" y1="26" x2="14" y2="36"></line>
+    <line x1="22" y1="26" x2="30" y2="36"></line>
+    <circle cx="22" cy="40" r="3" fill="#ff6b1a" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">サッカー</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.04s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/bicycle.png" alt="自転車" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10" cy="30" r="7"></circle>
+    <circle cx="34" cy="30" r="7"></circle>
+    <path d="M10 30 L22 14 L34 30"></path>
+    <path d="M22 14 L26 30"></path>
+    <circle cx="22" cy="10" r="3.5" fill="#00d4c8" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">自転車</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.08s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/jumprope_big.png" alt="大縄" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M18 11 L15 28 M26 11 L29 28"></path>
+    <path d="M8 18 Q15 38 22 34 Q29 30 36 18" stroke-width="2"></path>
+    <line x1="15" y1="28" x2="29" y2="28"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">大縄</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.12s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/jumprope.png" alt="縄跳び" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M18 11 L15 28 M26 11 L29 28"></path>
+    <path d="M8 18 Q15 38 22 34 Q29 30 36 18" stroke-width="2"></path>
+    <line x1="15" y1="28" x2="29" y2="28"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">縄跳び</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.16s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/badminton.png" alt="バドミントン" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="24"></line>
+    <line x1="14" y1="17" x2="30" y2="17"></line>
+    <line x1="22" y1="24" x2="34" y2="38"></line>
+    <path d="M28 32 Q32 26 36 30 Q32 34 28 32Z" fill="#ff6b1a" stroke="none"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">バドミントン</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.2s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/catchball.png" alt="キャッチボール" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="15" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="15" y1="11" x2="15" y2="24"></line>
+    <line x1="8" y1="16" x2="22" y2="16"></line>
+    <path d="M15 24 L8 34 M15 24 L22 34"></path>
+    <circle cx="36" cy="20" r="5" stroke="#ff6b1a" stroke-width="2"></circle>
+    <path d="M29 18 L31 20" stroke-width="1.5"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">キャッチボール</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.24s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/batting.png" alt="ティーバッティング" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="12" y1="11" x2="12" y2="24"></line>
+    <line x1="6" y1="16" x2="18" y2="16"></line>
+    <line x1="12" y1="24" x2="6" y2="36"></line>
+    <line x1="12" y1="24" x2="18" y2="36"></line>
+    <path d="M22 20 L40 10" stroke-width="3" stroke="#ff6b1a"></path>
+    <circle cx="40" cy="9" r="4" fill="#ff6b1a" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">ティーバッティング</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.28s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/knock.png" alt="ノック" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="12" y1="11" x2="12" y2="24"></line>
+    <line x1="6" y1="16" x2="18" y2="16"></line>
+    <line x1="12" y1="24" x2="6" y2="36"></line>
+    <line x1="12" y1="24" x2="18" y2="36"></line>
+    <path d="M22 20 L40 10" stroke-width="3" stroke="#ff6b1a"></path>
+    <circle cx="40" cy="9" r="4" fill="#ff6b1a" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">ノック</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.32s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/fly_ball.png" alt="フライ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="24"></line>
+    <line x1="14" y1="16" x2="30" y2="16"></line>
+    <path d="M22 24 L14 34"></path>
+    <path d="M22 24 L30 34"></path>
+    <circle cx="35" cy="7" r="5" stroke="#ff6b1a" stroke-width="2"></circle>
+    <path d="M30 7 Q35 2 40 7" fill="none" stroke="#ff6b1a" stroke-width="1.5"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">フライ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.36s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/dodgeball.png" alt="ドッジボール" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="24"></line>
+    <line x1="14" y1="16" x2="30" y2="16"></line>
+    <path d="M22 24 L14 36 M22 24 L30 36"></path>
+    <circle cx="36" cy="22" r="6" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M28 22 L30 20" stroke="white" stroke-width="1.5"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ドッジボール</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.4s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/softball.png" alt="ソフトボール" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M18 11 L14 24 L10 36 M26 11 L30 24 L34 36"></path>
+    <path d="M14 24 L30 24"></path>
+    <circle cx="22" cy="40" r="4" stroke="#ff6b1a" stroke-width="2"></circle>
+    <path d="M20 39 Q22 37 24 39" fill="none" stroke="#ff6b1a" stroke-width="1.2"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ソフトボール</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.44s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/cap_baseball.png" alt="キャップ野球" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 20 Q22 8 34 20 L34 24 L10 24 Z" fill="#ff6b1a" stroke="none"></path>
+    <path d="M8 24 Q22 28 36 24" stroke-width="1.5"></path>
+    <rect x="14" y="24" width="16" height="2" fill="#00d4c8" stroke="none"></rect>
+    <circle cx="22" cy="36" r="5" stroke="#00d4c8" stroke-width="2"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">キャップ野球</div>
+    </div></div>
+  </div>
+
+  <!-- OUTDOOR -->
+  <div class="tab-panel active" id="tab-outdoor">
+    <div class="stage-indicator">STAGE B — OUTDOOR ENTERTAINMENT</div>
+    <div class="cards-grid" id="grid-outdoor"><div class="activity-card reveal visible" style="transition-delay: 0s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/segway.png" alt="セグウェイ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="22"></line>
+    <path d="M14 22 L30 22" stroke-width="2.5"></path>
+    <line x1="22" y1="22" x2="22" y2="30"></line>
+    <circle cx="13" cy="36" r="5"></circle>
+    <circle cx="31" cy="36" r="5"></circle>
+    <line x1="13" y1="31" x2="31" y2="31"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">セグウェイ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.04s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/boccia.png" alt="ボッチャ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M18 11 L14 26 L20 34"></path>
+    <path d="M14 18 L30 18"></path>
+    <circle cx="30" cy="34" r="6" stroke="#ff6b1a" stroke-width="2"></circle>
+    <circle cx="14" cy="36" r="4" stroke="#00d4c8" stroke-width="2"></circle>
+    <circle cx="36" cy="38" r="3" stroke="#ff6b1a" stroke-width="1.5"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">ボッチャ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.08s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/boomerang.png" alt="ブーメラン" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="14" cy="8" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M12 12 L10 24 L8 36"></path>
+    <path d="M10 18 L22 18"></path>
+    <path d="M6 10 Q20 4 32 18 Q36 24 30 30" fill="none" stroke="#ff6b1a" stroke-width="2.5"></path>
+    <circle cx="30" cy="30" r="3" fill="#ff6b1a" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">ブーメラン</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.12s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/frisbee.png" alt="フリスビー" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="22"></line>
+    <line x1="14" y1="17" x2="30" y2="17"></line>
+    <path d="M22 22 L30 34"></path>
+    <ellipse cx="32" cy="28" rx="8" ry="4" transform="rotate(-30 32 28)" stroke="#ff6b1a" stroke-width="2"></ellipse>
+    <ellipse cx="32" cy="28" rx="4" ry="2" transform="rotate(-30 32 28)" stroke="#ff6b1a" stroke-width="1"></ellipse>
+  </svg></div>
+      </div>
+      <div class="card-label">フリスビー</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.16s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/volleyball.png" alt="バレー" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="24"></line>
+    <line x1="14" y1="16" x2="30" y2="16"></line>
+    <path d="M22 24 L14 36 M22 24 L30 36"></path>
+    <circle cx="22" cy="20" r="6" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M16 20 Q22 16 28 20" fill="none" stroke="white" stroke-width="1.2"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">バレー</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.2s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/tag.png" alt="鬼ごっこ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="32" cy="7" r="3.5" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M8 11 L8 24 L4 36"></path>
+    <path d="M16 11 L16 24 L20 36"></path>
+    <path d="M28 11 L28 28 L24 40"></path>
+    <path d="M36 11 L36 28 L40 40"></path>
+    <path d="M8 16 L16 16 M28 16 L36 16"></path>
+    <path d="M16 20 L22 18 L28 22" stroke="#ff6b1a" stroke-width="1.5"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">鬼ごっこ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.24s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/bbq.png" alt="焼肉・BBQ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 20 Q22 8 36 20" stroke="#ff6b1a" stroke-width="2" fill="none"></path>
+    <ellipse cx="22" cy="22" rx="14" ry="4" stroke="#ff6b1a" stroke-width="2"></ellipse>
+    <line x1="12" y1="26" x2="10" y2="40"></line>
+    <line x1="32" y1="26" x2="34" y2="40"></line>
+    <line x1="22" y1="26" x2="22" y2="40"></line>
+    <path d="M14 14 Q16 10 14 6" stroke="#00d4c8" stroke-width="1.5" fill="none"></path>
+    <path d="M22 12 Q24 8 22 4" stroke="#00d4c8" stroke-width="1.5" fill="none"></path>
+    <path d="M30 14 Q32 10 30 6" stroke="#00d4c8" stroke-width="1.5" fill="none"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">焼肉・BBQ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.28s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/camp.png" alt="キャンプ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 4 L4 38 L40 38 Z" stroke="#ff6b1a" stroke-width="2" fill="rgba(255,107,26,0.1)"></path>
+    <line x1="22" y1="4" x2="22" y2="38"></line>
+    <path d="M10 38 Q22 28 34 38" fill="rgba(0,212,200,0.2)" stroke="#00d4c8" stroke-width="1.5"></path>
+    <path d="M18 36 Q22 30 26 36" fill="#ff6b1a" stroke="none"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">キャンプ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.32s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/icecream.png" alt="外アイス" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="18" y="4" width="8" height="16" rx="2" fill="#00d4c8" stroke="none"></rect>
+    <ellipse cx="22" cy="20" rx="8" ry="5" fill="#ff6b1a" stroke="none"></ellipse>
+    <path d="M14 20 L22 40 L30 20" fill="rgba(255,107,26,0.3)" stroke="#ff6b1a" stroke-width="1.5"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">外アイス</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.36s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/fireworks.png" alt="花火" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="16" r="4" fill="#ff6b1a" stroke="none"></circle>
+    <line x1="22" y1="4" x2="22" y2="10"></line>
+    <line x1="22" y1="22" x2="22" y2="28"></line>
+    <line x1="10" y1="16" x2="16" y2="16"></line>
+    <line x1="28" y1="16" x2="34" y2="16"></line>
+    <line x1="13" y1="7" x2="17" y2="11"></line>
+    <line x1="27" y1="21" x2="31" y2="25"></line>
+    <line x1="31" y1="7" x2="27" y2="11"></line>
+    <line x1="17" y1="21" x2="13" y2="25"></line>
+    <circle cx="10" cy="36" r="3" fill="#00d4c8" stroke="none"></circle>
+    <line x1="10" y1="28" x2="10" y2="32"></line>
+    <line x1="6" y1="32" x2="8" y2="34"></line>
+    <line x1="14" y1="32" x2="12" y2="34"></line>
+    <circle cx="34" cy="36" r="3" fill="#ff6b1a" stroke="none"></circle>
+    <line x1="34" y1="28" x2="34" y2="32"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">花火</div>
+    </div></div>
+  </div>
+
+  <!-- TRAINING -->
+  <div class="tab-panel" id="tab-training">
+    <div class="stage-indicator">STAGE C — INDOOR TRAINING</div>
+    <div class="cards-grid" id="grid-training"><div class="activity-card reveal visible" style="transition-delay: 0s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/pullup.png" alt="懸垂" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="4" y1="4" x2="40" y2="4" stroke-width="3"></line>
+    <path d="M16 4 L16 10"></path>
+    <path d="M28 4 L28 10"></path>
+    <circle cx="22" cy="14" r="4" fill="#00d4c8" stroke="none"></circle>
+    <path d="M16 10 Q16 18 22 18 Q28 18 28 10"></path>
+    <line x1="22" y1="18" x2="22" y2="30"></line>
+    <path d="M22 30 L14 40 M22 30 L30 40"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">懸垂</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.04s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/dips.png" alt="ディップス" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="4" y1="10" x2="18" y2="10" stroke-width="2.5"></line>
+    <line x1="26" y1="10" x2="40" y2="10" stroke-width="2.5"></line>
+    <line x1="8" y1="10" x2="8" y2="40" stroke-width="2.5"></line>
+    <line x1="36" y1="10" x2="36" y2="40" stroke-width="2.5"></line>
+    <circle cx="22" cy="6" r="4" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M16 10 L16 22 L22 26 L28 22 L28 10"></path>
+    <line x1="22" y1="26" x2="22" y2="38"></line>
+    <path d="M22 38 L16 44 M22 38 L28 44"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ディップス</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.08s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/pushup.png" alt="腕立て" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10" cy="10" r="4" fill="#00d4c8" stroke="none"></circle>
+    <path d="M8 14 L6 24"></path>
+    <path d="M12 14 L14 24"></path>
+    <path d="M6 24 L38 24" stroke-width="2.5"></path>
+    <line x1="30" y1="24" x2="32" y2="34"></line>
+    <line x1="36" y1="24" x2="38" y2="34"></line>
+    <line x1="32" y1="34" x2="38" y2="34"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">腕立て</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.12s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/dumbbell.png" alt="ダンベルトレ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10" cy="8" r="3.5" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="10" cy="16" r="3.5" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="34" cy="8" r="3.5" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="34" cy="16" r="3.5" fill="#ff6b1a" stroke="none"></circle>
+    <line x1="10" y1="12" x2="34" y2="12" stroke-width="3"></line>
+    <circle cx="22" cy="26" r="4.5" fill="#00d4c8" stroke="none"></circle>
+    <path d="M18 30 L14 40 M26 30 L30 40"></path>
+    <path d="M14 35 L30 35"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ダンベルトレ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.16s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/boxing.png" alt="ボクシング" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="7" r="4" fill="#00d4c8" stroke="none"></circle>
+    <path d="M14 11 L12 24 L10 36"></path>
+    <path d="M22 11 L20 24 L22 36"></path>
+    <path d="M12 18 L20 18"></path>
+    <path d="M28 16 Q38 12 36 22 Q34 30 28 28 Z" fill="#ff6b1a" stroke="none"></path>
+    <path d="M20 22 L28 22" stroke-width="2"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ボクシング</div>
+    </div></div>
+  </div>
+
+  <!-- PARTY -->
+  <div class="tab-panel" id="tab-party">
+    <div class="stage-indicator">STAGE D — INDOOR PARTY</div>
+    <div class="cards-grid" id="grid-party"><div class="activity-card reveal visible" style="transition-delay: 0s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/tabletennis.png" alt="卓球" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"></circle>
+    <line x1="22" y1="11" x2="22" y2="24"></line>
+    <line x1="14" y1="17" x2="30" y2="17"></line>
+    <path d="M22 24 L14 36 M22 24 L30 36"></path>
+    <path d="M26 28 L38 20 Q42 22 38 26 Z" fill="#ff6b1a" stroke="none"></path>
+    <circle cx="38" cy="16" r="3" stroke="#ff6b1a" stroke-width="1.5"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">卓球</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.04s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/marble.png" alt="ビー玉ゲーム" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="14" cy="32" r="6" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="26" cy="28" r="8" stroke="#00d4c8" stroke-width="2" fill="rgba(0,212,200,0.1)"></circle>
+    <path d="M22 26 Q26 22 30 26" fill="none" stroke="#00d4c8" stroke-width="1.5"></path>
+    <circle cx="36" cy="36" r="4" stroke="#ff6b1a" stroke-width="1.5"></circle>
+    <circle cx="10" cy="16" r="3" stroke="#00d4c8" stroke-width="1.5"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">ビー玉ゲーム</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.08s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/videogame.png" alt="ゲーム" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="14" width="32" height="22" rx="4" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2"></rect>
+    <line x1="20" y1="22" x2="20" y2="30"></line>
+    <line x1="16" y1="26" x2="24" y2="26"></line>
+    <circle cx="28" cy="22" r="2" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="32" cy="26" r="2" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="28" cy="30" r="2" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M8 14 L12 8 L32 8 L36 14" stroke="#00d4c8" stroke-width="1.5" fill="none"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">ゲーム</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.12s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/pc.png" alt="PC" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="6" width="32" height="22" rx="2" stroke="#00d4c8" stroke-width="2"></rect>
+    <rect x="8" y="8" width="28" height="18" fill="rgba(0,212,200,0.08)"></rect>
+    <line x1="4" y1="36" x2="40" y2="36" stroke-width="2"></line>
+    <line x1="22" y1="28" x2="22" y2="36"></line>
+    <path d="M14 12 L20 18 L14 24" stroke="#ff6b1a" stroke-width="1.5" fill="none"></path>
+    <line x1="22" y1="24" x2="30" y2="24" stroke="#00d4c8" stroke-width="1.5"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">PC</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.16s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/cards.png" alt="トランプ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="8" width="20" height="28" rx="3" fill="rgba(255,107,26,0.15)" stroke="#ff6b1a" stroke-width="2" transform="rotate(-10 18 22)"></rect>
+    <rect x="14" y="8" width="20" height="28" rx="3" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2" transform="rotate(5 24 22)"></rect>
+    <text x="18" y="26" font-size="10" fill="#ff6b1a" font-weight="bold">A</text>
+    <text x="26" y="26" font-size="8" fill="#00d4c8">♠</text>
+  </svg></div>
+      </div>
+      <div class="card-label">トランプ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.2s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/casino.png" alt="カジノ" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="22" r="14" stroke="#ff6b1a" stroke-width="2" fill="rgba(255,107,26,0.05)"></circle>
+    <circle cx="22" cy="22" r="10" stroke="#00d4c8" stroke-width="1.5" fill="none"></circle>
+    <circle cx="22" cy="22" r="2" fill="#ff6b1a" stroke="none"></circle>
+    <line x1="22" y1="8" x2="22" y2="14"></line>
+    <line x1="22" y1="30" x2="22" y2="36"></line>
+    <line x1="8" y1="22" x2="14" y2="22"></line>
+    <line x1="30" y1="22" x2="36" y2="22"></line>
+  </svg></div>
+      </div>
+      <div class="card-label">カジノ</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.24s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/club.png" alt="クラブパーティー" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="10" r="4" fill="#ff6b1a" stroke="none"></circle>
+    <path d="M18 14 L12 28 L32 28 L26 14 Z" fill="rgba(255,107,26,0.3)" stroke="#ff6b1a" stroke-width="1.5"></path>
+    <line x1="22" y1="28" x2="22" y2="38"></line>
+    <circle cx="16" cy="36" r="3" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="28" cy="38" r="2" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="10" cy="22" r="2" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="34" cy="18" r="2" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="8" cy="32" r="1.5" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="36" cy="30" r="1.5" fill="#ff6b1a" stroke="none"></circle>
+  </svg></div>
+      </div>
+      <div class="card-label">クラブパーティー</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.28s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/snacks.png" alt="お菓子" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14 Q22 6 34 14 L34 34 Q22 40 10 34 Z" fill="rgba(255,107,26,0.1)" stroke="#ff6b1a" stroke-width="2"></path>
+    <circle cx="16" cy="22" r="3" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="22" cy="18" r="3" fill="#00d4c8" stroke="none"></circle>
+    <circle cx="28" cy="22" r="3" fill="#ff6b1a" stroke="none"></circle>
+    <circle cx="22" cy="28" r="3" fill="#00d4c8" stroke="none"></circle>
+    <path d="M10 14 Q22 10 34 14" stroke="#ff6b1a" stroke-width="1" fill="none"></path>
+  </svg></div>
+      </div>
+      <div class="card-label">お菓子</div>
+    </div><div class="activity-card reveal visible" style="transition-delay: 0.32s;">
+      <div class="card-img-wrap">
+        <img src="file:///C:/Users/endo-H/Desktop/images/sleep.png" alt="寝る（泊まりOK）" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+        <div class="placeholder-svg" style="display: flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="26" width="36" height="12" rx="6" fill="rgba(0,212,200,0.1)" stroke="#00d4c8" stroke-width="2"></rect>
+    <circle cx="14" cy="26" r="7" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2"></circle>
+    <path d="M20 14 Q28 10 36 14" stroke="#ff6b1a" stroke-width="2" fill="none"></path>
+    <path d="M24 10 Q30 6 36 10" stroke="#ff6b1a" stroke-width="1.5" fill="none"></path>
+    <text x="18" y="36" font-size="7" fill="#00d4c8" letter-spacing="1">Z Z Z</text>
+  </svg></div>
+      </div>
+      <div class="card-label">寝る（泊まりOK）</div>
+    </div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================
+     SCHEDULE
+============================ -->
+<div class="schedule-section" id="schedule">
+  <div class="schedule-inner">
+    <div class="section-label reveal visible">EVENT TIMETABLE</div>
+    <h2 class="section-title reveal reveal-delay-1 visible">夏の<span>イベント</span>スケジュール</h2>
+    <p class="reveal reveal-delay-2 visible" style="color:var(--white-dim);font-size:0.9rem;">一日で三度おいしい、最強の夏フェス構成。</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal visible">
+        <div class="timeline-dot">☀️</div>
+        <div class="timeline-content">
+          <div class="timeline-time">10:00 — 17:00 昼の部</div>
+          <div class="timeline-name">外スポーツ＆セグウェイ大会</div>
+          <div class="timeline-desc">
+            庭に出たらそこはもうフェス会場。<br>
+            サッカー・ソフトボール・バドミントン・ドッジボール…<br>
+            セグウェイで颯爽と登場も可。
+          </div>
+          <div class="timeline-tags">
+            <span class="timeline-tag">サッカー</span>
+            <span class="timeline-tag">セグウェイ</span>
+            <span class="timeline-tag">バドミントン</span>
+            <span class="timeline-tag">ドッジボール</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1 visible">
+        <div class="timeline-dot">🌅</div>
+        <div class="timeline-content">
+          <div class="timeline-time">17:00 — 21:00 夕方の部</div>
+          <div class="timeline-name">庭でガッツリ焼肉 &amp; 花火</div>
+          <div class="timeline-desc">
+            汗をかいた後の肉は格別。<br>
+            BBQからの外アイス、夕暮れ花火で<br>
+            エモさが最高潮に。
+          </div>
+          <div class="timeline-tags">
+            <span class="timeline-tag teal">焼肉BBQ</span>
+            <span class="timeline-tag teal">外アイス</span>
+            <span class="timeline-tag teal">花火</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2 visible">
+        <div class="timeline-dot">🌙</div>
+        <div class="timeline-content">
+          <div class="timeline-time">21:00 — 朝まで 夜の部</div>
+          <div class="timeline-name">室内カジノ &amp; クラブパーティー</div>
+          <div class="timeline-desc">
+            屋内に移動して本番スタート。<br>
+            卓球・カジノ・PCゲーム・クラブ照明…<br>
+            寝落ちOK。そのまま泊まれ。
+          </div>
+          <div class="timeline-tags">
+            <span class="timeline-tag">カジノ</span>
+            <span class="timeline-tag">卓球</span>
+            <span class="timeline-tag">クラブ</span>
+            <span class="timeline-tag teal">寝落ちOK</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================
+     INFO
+============================ -->
+<section class="info-section">
+  <div class="section-label reveal visible">JOIN THE PARTY</div>
+  <h2 class="section-title reveal reveal-delay-1 visible">参加するなら<span>連絡</span>してこい。</h2>
+  <p class="reveal reveal-delay-2 visible" style="color:var(--white-dim);font-size:0.9rem;max-width:400px;margin:0 auto;">
+    「いつ行く？」「何したい？」<br>なんでも気軽に連絡してくれ。
+  </p>
+
+  <div class="info-card reveal reveal-delay-2 visible">
+    <p style="font-weight:700;font-size:1.05rem;position:relative;z-index:1;">
+      LINEかSNSで気軽に声かけてくれ。<br>
+      <span style="color:var(--turquoise);">日程調整は全部そっちに合わせる。</span>
+    </p>
+
+    <div class="info-contact-grid">
+      <a href="https://line.me/ti/p/Dyik1dAeji" class="contact-btn line">
+        <div class="contact-btn-icon">💬</div>
+        <span>LINE で連絡する</span>
+        <small style="font-size:0.7rem;opacity:0.7;"></small>
+      </a>
+      <a href="https://www.instagram.com/hiro.011013/" class="contact-btn insta">
+        <div class="contact-btn-icon">📸</div>
+        <span>Instagram DM</span>
+        <small style="font-size:0.7rem;opacity:0.7;">@hiro.011013</small>
+      </a>
+    </div>
+
+    <div class="info-note">
+      📍 場所：〇〇市〇〇町（参加確定後に詳細送ります）<br>
+      🗓 開催日程：2025年 夏休み中 随時開催<br>
+      🎒 持ち物：動きやすい服装・タオル・水分<br>
+      🌙 お泊まりOK — 朝まで楽しめます
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 俺の夏フェス HOME BASE — All Rights Reserved
+</footer>
+
+<script>
+// ============================
+// STAR FIELD
+// ============================
+const starsContainer = document.getElementById('starsContainer');
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 3 + 1;
+  const colors = ['#ff6b1a', '#00d4c8', '#f0f4ff'];
+  star.style.cssText = `
+    width: ${size}px;
+    height: ${size}px;
+    left: ${Math.random() * 100}%;
+    top: ${Math.random() * 100}%;
+    background: ${colors[Math.floor(Math.random() * colors.length)]};
+    --d: ${2 + Math.random() * 4}s;
+    --delay: ${Math.random() * 4}s;
+  `;
+  starsContainer.appendChild(star);
+}
+
+// ============================
+// ACTIVITY DATA + INLINE SVG PICTOGRAMS
+// ============================
+// Each item: { label, img } where img is a path to images/*.png
+// We'll also generate inline SVG placeholders for the pictograms
+
+const activities = {
+  sports: [
+    { label: 'サッカー', img: 'images/soccer.png', svg: soccerSVG() },
+    { label: '自転車', img: 'images/bicycle.png', svg: bicycleSVG() },
+    { label: '大縄', img: 'images/jumprope_big.png', svg: jumpropeSVG() },
+    { label: '縄跳び', img: 'images/jumprope.png', svg: jumpropeSVG() },
+    { label: 'バドミントン', img: 'images/badminton.png', svg: badmintonSVG() },
+    { label: 'キャッチボール', img: 'images/catchball.png', svg: catchballSVG() },
+    { label: 'ティーバッティング', img: 'images/batting.png', svg: battingSVG() },
+    { label: 'ノック', img: 'images/knock.png', svg: battingSVG() },
+    { label: 'フライ', img: 'images/fly_ball.png', svg: flyballSVG() },
+    { label: 'ドッジボール', img: 'images/dodgeball.png', svg: dodgeballSVG() },
+    { label: 'ソフトボール', img: 'images/softball.png', svg: softballSVG() },
+    { label: 'キャップ野球', img: 'images/cap_baseball.png', svg: capbaseballSVG() },
+  ],
+  outdoor: [
+    { label: 'セグウェイ', img: 'images/segway.png', svg: segwaySVG() },
+    { label: 'ボッチャ', img: 'images/boccia.png', svg: bocciaSVG() },
+    { label: 'ブーメラン', img: 'images/boomerang.png', svg: boomerangSVG() },
+    { label: 'フリスビー', img: 'images/frisbee.png', svg: frisbeeSVG() },
+    { label: 'バレー', img: 'images/volleyball.png', svg: volleyballSVG() },
+    { label: '鬼ごっこ', img: 'images/tag.png', svg: tagSVG() },
+    { label: '焼肉・BBQ', img: 'images/bbq.png', svg: bbqSVG() },
+    { label: 'キャンプ', img: 'images/camp.png', svg: campSVG() },
+    { label: '外アイス', img: 'images/icecream.png', svg: icecreamSVG() },
+    { label: '花火', img: 'images/fireworks.png', svg: fireworksSVG() },
+  ],
+  training: [
+    { label: '懸垂', img: 'images/pullup.png', svg: pullupSVG() },
+    { label: 'ディップス', img: 'images/dips.png', svg: dipsSVG() },
+    { label: '腕立て', img: 'images/pushup.png', svg: pushupSVG() },
+    { label: 'ダンベルトレ', img: 'images/dumbbell.png', svg: dumbbellSVG() },
+    { label: 'ボクシング', img: 'images/boxing.png', svg: boxingSVG() },
+  ],
+  party: [
+    { label: '卓球', img: 'images/tabletennis.png', svg: tabletennisSVG() },
+    { label: 'ビー玉ゲーム', img: 'images/marble.png', svg: marbleSVG() },
+    { label: 'ゲーム', img: 'images/videogame.png', svg: videogameSVG() },
+    { label: 'PC', img: 'images/pc.png', svg: pcSVG() },
+    { label: 'トランプ', img: 'images/cards.png', svg: cardsSVG() },
+    { label: 'カジノ', img: 'images/casino.png', svg: casinoSVG() },
+    { label: 'クラブパーティー', img: 'images/club.png', svg: clubSVG() },
+    { label: 'お菓子', img: 'images/snacks.png', svg: snacksSVG() },
+    { label: '寝る（泊まりOK）', img: 'images/sleep.png', svg: sleepSVG() },
+  ]
+};
+
+// ============================
+// INLINE SVG PICTOGRAMS (Olympic-style silhouettes)
+// ============================
+function makeSVG(paths, vb='0 0 44 44') {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="44" height="44" fill="none" stroke="#00d4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+}
+
+function soccerSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="8" r="4" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="12" x2="22" y2="26"/>
+    <line x1="14" y1="16" x2="30" y2="16"/>
+    <line x1="22" y1="26" x2="14" y2="36"/>
+    <line x1="22" y1="26" x2="30" y2="36"/>
+    <circle cx="22" cy="40" r="3" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function bicycleSVG() {
+  return makeSVG(`
+    <circle cx="10" cy="30" r="7"/>
+    <circle cx="34" cy="30" r="7"/>
+    <path d="M10 30 L22 14 L34 30"/>
+    <path d="M22 14 L26 30"/>
+    <circle cx="22" cy="10" r="3.5" fill="#00d4c8" stroke="none"/>
+  `);
+}
+function jumpropeSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <path d="M18 11 L15 28 M26 11 L29 28"/>
+    <path d="M8 18 Q15 38 22 34 Q29 30 36 18" stroke-width="2"/>
+    <line x1="15" y1="28" x2="29" y2="28"/>
+  `);
+}
+function badmintonSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="24"/>
+    <line x1="14" y1="17" x2="30" y2="17"/>
+    <line x1="22" y1="24" x2="34" y2="38"/>
+    <path d="M28 32 Q32 26 36 30 Q32 34 28 32Z" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function catchballSVG() {
+  return makeSVG(`
+    <circle cx="15" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="15" y1="11" x2="15" y2="24"/>
+    <line x1="8" y1="16" x2="22" y2="16"/>
+    <path d="M15 24 L8 34 M15 24 L22 34"/>
+    <circle cx="36" cy="20" r="5" stroke="#ff6b1a" stroke-width="2"/>
+    <path d="M29 18 L31 20" stroke-width="1.5"/>
+  `);
+}
+function battingSVG() {
+  return makeSVG(`
+    <circle cx="12" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="12" y1="11" x2="12" y2="24"/>
+    <line x1="6" y1="16" x2="18" y2="16"/>
+    <line x1="12" y1="24" x2="6" y2="36"/>
+    <line x1="12" y1="24" x2="18" y2="36"/>
+    <path d="M22 20 L40 10" stroke-width="3" stroke="#ff6b1a"/>
+    <circle cx="40" cy="9" r="4" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function flyballSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="24"/>
+    <line x1="14" y1="16" x2="30" y2="16"/>
+    <path d="M22 24 L14 34"/>
+    <path d="M22 24 L30 34"/>
+    <circle cx="35" cy="7" r="5" stroke="#ff6b1a" stroke-width="2"/>
+    <path d="M30 7 Q35 2 40 7" fill="none" stroke="#ff6b1a" stroke-width="1.5"/>
+  `);
+}
+function dodgeballSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="24"/>
+    <line x1="14" y1="16" x2="30" y2="16"/>
+    <path d="M22 24 L14 36 M22 24 L30 36"/>
+    <circle cx="36" cy="22" r="6" fill="#ff6b1a" stroke="none"/>
+    <path d="M28 22 L30 20" stroke="white" stroke-width="1.5"/>
+  `);
+}
+function softballSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <path d="M18 11 L14 24 L10 36 M26 11 L30 24 L34 36"/>
+    <path d="M14 24 L30 24"/>
+    <circle cx="22" cy="40" r="4" stroke="#ff6b1a" stroke-width="2"/>
+    <path d="M20 39 Q22 37 24 39" fill="none" stroke="#ff6b1a" stroke-width="1.2"/>
+  `);
+}
+function capbaseballSVG() {
+  return makeSVG(`
+    <path d="M10 20 Q22 8 34 20 L34 24 L10 24 Z" fill="#ff6b1a" stroke="none"/>
+    <path d="M8 24 Q22 28 36 24" stroke-width="1.5"/>
+    <rect x="14" y="24" width="16" height="2" fill="#00d4c8" stroke="none"/>
+    <circle cx="22" cy="36" r="5" stroke="#00d4c8" stroke-width="2"/>
+  `);
+}
+function segwaySVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="22"/>
+    <path d="M14 22 L30 22" stroke-width="2.5"/>
+    <line x1="22" y1="22" x2="22" y2="30"/>
+    <circle cx="13" cy="36" r="5"/>
+    <circle cx="31" cy="36" r="5"/>
+    <line x1="13" y1="31" x2="31" y2="31"/>
+  `);
+}
+function bocciaSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <path d="M18 11 L14 26 L20 34"/>
+    <path d="M14 18 L30 18"/>
+    <circle cx="30" cy="34" r="6" stroke="#ff6b1a" stroke-width="2"/>
+    <circle cx="14" cy="36" r="4" stroke="#00d4c8" stroke-width="2"/>
+    <circle cx="36" cy="38" r="3" stroke="#ff6b1a" stroke-width="1.5"/>
+  `);
+}
+function boomerangSVG() {
+  return makeSVG(`
+    <circle cx="14" cy="8" r="3.5" fill="#00d4c8" stroke="none"/>
+    <path d="M12 12 L10 24 L8 36"/>
+    <path d="M10 18 L22 18"/>
+    <path d="M6 10 Q20 4 32 18 Q36 24 30 30" fill="none" stroke="#ff6b1a" stroke-width="2.5"/>
+    <circle cx="30" cy="30" r="3" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function frisbeeSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="22"/>
+    <line x1="14" y1="17" x2="30" y2="17"/>
+    <path d="M22 22 L30 34"/>
+    <ellipse cx="32" cy="28" rx="8" ry="4" transform="rotate(-30 32 28)" stroke="#ff6b1a" stroke-width="2"/>
+    <ellipse cx="32" cy="28" rx="4" ry="2" transform="rotate(-30 32 28)" stroke="#ff6b1a" stroke-width="1"/>
+  `);
+}
+function volleyballSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="24"/>
+    <line x1="14" y1="16" x2="30" y2="16"/>
+    <path d="M22 24 L14 36 M22 24 L30 36"/>
+    <circle cx="22" cy="20" r="6" fill="#ff6b1a" stroke="none"/>
+    <path d="M16 20 Q22 16 28 20" fill="none" stroke="white" stroke-width="1.2"/>
+  `);
+}
+function tagSVG() {
+  return makeSVG(`
+    <circle cx="12" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <circle cx="32" cy="7" r="3.5" fill="#ff6b1a" stroke="none"/>
+    <path d="M8 11 L8 24 L4 36"/>
+    <path d="M16 11 L16 24 L20 36"/>
+    <path d="M28 11 L28 28 L24 40"/>
+    <path d="M36 11 L36 28 L40 40"/>
+    <path d="M8 16 L16 16 M28 16 L36 16"/>
+    <path d="M16 20 L22 18 L28 22" stroke="#ff6b1a" stroke-width="1.5"/>
+  `);
+}
+function bbqSVG() {
+  return makeSVG(`
+    <path d="M8 20 Q22 8 36 20" stroke="#ff6b1a" stroke-width="2" fill="none"/>
+    <ellipse cx="22" cy="22" rx="14" ry="4" stroke="#ff6b1a" stroke-width="2"/>
+    <line x1="12" y1="26" x2="10" y2="40"/>
+    <line x1="32" y1="26" x2="34" y2="40"/>
+    <line x1="22" y1="26" x2="22" y2="40"/>
+    <path d="M14 14 Q16 10 14 6" stroke="#00d4c8" stroke-width="1.5" fill="none"/>
+    <path d="M22 12 Q24 8 22 4" stroke="#00d4c8" stroke-width="1.5" fill="none"/>
+    <path d="M30 14 Q32 10 30 6" stroke="#00d4c8" stroke-width="1.5" fill="none"/>
+  `);
+}
+function campSVG() {
+  return makeSVG(`
+    <path d="M22 4 L4 38 L40 38 Z" stroke="#ff6b1a" stroke-width="2" fill="rgba(255,107,26,0.1)"/>
+    <line x1="22" y1="4" x2="22" y2="38"/>
+    <path d="M10 38 Q22 28 34 38" fill="rgba(0,212,200,0.2)" stroke="#00d4c8" stroke-width="1.5"/>
+    <path d="M18 36 Q22 30 26 36" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function icecreamSVG() {
+  return makeSVG(`
+    <rect x="18" y="4" width="8" height="16" rx="2" fill="#00d4c8" stroke="none"/>
+    <ellipse cx="22" cy="20" rx="8" ry="5" fill="#ff6b1a" stroke="none"/>
+    <path d="M14 20 L22 40 L30 20" fill="rgba(255,107,26,0.3)" stroke="#ff6b1a" stroke-width="1.5"/>
+  `);
+}
+function fireworksSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="16" r="4" fill="#ff6b1a" stroke="none"/>
+    <line x1="22" y1="4" x2="22" y2="10"/>
+    <line x1="22" y1="22" x2="22" y2="28"/>
+    <line x1="10" y1="16" x2="16" y2="16"/>
+    <line x1="28" y1="16" x2="34" y2="16"/>
+    <line x1="13" y1="7" x2="17" y2="11"/>
+    <line x1="27" y1="21" x2="31" y2="25"/>
+    <line x1="31" y1="7" x2="27" y2="11"/>
+    <line x1="17" y1="21" x2="13" y2="25"/>
+    <circle cx="10" cy="36" r="3" fill="#00d4c8" stroke="none"/>
+    <line x1="10" y1="28" x2="10" y2="32"/>
+    <line x1="6" y1="32" x2="8" y2="34"/>
+    <line x1="14" y1="32" x2="12" y2="34"/>
+    <circle cx="34" cy="36" r="3" fill="#ff6b1a" stroke="none"/>
+    <line x1="34" y1="28" x2="34" y2="32"/>
+  `);
+}
+function pullupSVG() {
+  return makeSVG(`
+    <line x1="4" y1="4" x2="40" y2="4" stroke-width="3"/>
+    <path d="M16 4 L16 10"/>
+    <path d="M28 4 L28 10"/>
+    <circle cx="22" cy="14" r="4" fill="#00d4c8" stroke="none"/>
+    <path d="M16 10 Q16 18 22 18 Q28 18 28 10"/>
+    <line x1="22" y1="18" x2="22" y2="30"/>
+    <path d="M22 30 L14 40 M22 30 L30 40"/>
+  `);
+}
+function dipsSVG() {
+  return makeSVG(`
+    <line x1="4" y1="10" x2="18" y2="10" stroke-width="2.5"/>
+    <line x1="26" y1="10" x2="40" y2="10" stroke-width="2.5"/>
+    <line x1="8" y1="10" x2="8" y2="40" stroke-width="2.5"/>
+    <line x1="36" y1="10" x2="36" y2="40" stroke-width="2.5"/>
+    <circle cx="22" cy="6" r="4" fill="#ff6b1a" stroke="none"/>
+    <path d="M16 10 L16 22 L22 26 L28 22 L28 10"/>
+    <line x1="22" y1="26" x2="22" y2="38"/>
+    <path d="M22 38 L16 44 M22 38 L28 44"/>
+  `);
+}
+function pushupSVG() {
+  return makeSVG(`
+    <circle cx="10" cy="10" r="4" fill="#00d4c8" stroke="none"/>
+    <path d="M8 14 L6 24"/>
+    <path d="M12 14 L14 24"/>
+    <path d="M6 24 L38 24" stroke-width="2.5"/>
+    <line x1="30" y1="24" x2="32" y2="34"/>
+    <line x1="36" y1="24" x2="38" y2="34"/>
+    <line x1="32" y1="34" x2="38" y2="34"/>
+  `);
+}
+function dumbbellSVG() {
+  return makeSVG(`
+    <circle cx="10" cy="8" r="3.5" fill="#ff6b1a" stroke="none"/>
+    <circle cx="10" cy="16" r="3.5" fill="#ff6b1a" stroke="none"/>
+    <circle cx="34" cy="8" r="3.5" fill="#ff6b1a" stroke="none"/>
+    <circle cx="34" cy="16" r="3.5" fill="#ff6b1a" stroke="none"/>
+    <line x1="10" y1="12" x2="34" y2="12" stroke-width="3"/>
+    <circle cx="22" cy="26" r="4.5" fill="#00d4c8" stroke="none"/>
+    <path d="M18 30 L14 40 M26 30 L30 40"/>
+    <path d="M14 35 L30 35"/>
+  `);
+}
+function boxingSVG() {
+  return makeSVG(`
+    <circle cx="18" cy="7" r="4" fill="#00d4c8" stroke="none"/>
+    <path d="M14 11 L12 24 L10 36"/>
+    <path d="M22 11 L20 24 L22 36"/>
+    <path d="M12 18 L20 18"/>
+    <path d="M28 16 Q38 12 36 22 Q34 30 28 28 Z" fill="#ff6b1a" stroke="none"/>
+    <path d="M20 22 L28 22" stroke-width="2"/>
+  `);
+}
+function tabletennisSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="7" r="3.5" fill="#00d4c8" stroke="none"/>
+    <line x1="22" y1="11" x2="22" y2="24"/>
+    <line x1="14" y1="17" x2="30" y2="17"/>
+    <path d="M22 24 L14 36 M22 24 L30 36"/>
+    <path d="M26 28 L38 20 Q42 22 38 26 Z" fill="#ff6b1a" stroke="none"/>
+    <circle cx="38" cy="16" r="3" stroke="#ff6b1a" stroke-width="1.5"/>
+  `);
+}
+function marbleSVG() {
+  return makeSVG(`
+    <circle cx="14" cy="32" r="6" fill="#ff6b1a" stroke="none"/>
+    <circle cx="26" cy="28" r="8" stroke="#00d4c8" stroke-width="2" fill="rgba(0,212,200,0.1)"/>
+    <path d="M22 26 Q26 22 30 26" fill="none" stroke="#00d4c8" stroke-width="1.5"/>
+    <circle cx="36" cy="36" r="4" stroke="#ff6b1a" stroke-width="1.5"/>
+    <circle cx="10" cy="16" r="3" stroke="#00d4c8" stroke-width="1.5"/>
+  `);
+}
+function videogameSVG() {
+  return makeSVG(`
+    <rect x="6" y="14" width="32" height="22" rx="4" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2"/>
+    <line x1="20" y1="22" x2="20" y2="30"/>
+    <line x1="16" y1="26" x2="24" y2="26"/>
+    <circle cx="28" cy="22" r="2" fill="#ff6b1a" stroke="none"/>
+    <circle cx="32" cy="26" r="2" fill="#00d4c8" stroke="none"/>
+    <circle cx="28" cy="30" r="2" fill="#ff6b1a" stroke="none"/>
+    <path d="M8 14 L12 8 L32 8 L36 14" stroke="#00d4c8" stroke-width="1.5" fill="none"/>
+  `);
+}
+function pcSVG() {
+  return makeSVG(`
+    <rect x="6" y="6" width="32" height="22" rx="2" stroke="#00d4c8" stroke-width="2"/>
+    <rect x="8" y="8" width="28" height="18" fill="rgba(0,212,200,0.08)"/>
+    <line x1="4" y1="36" x2="40" y2="36" stroke-width="2"/>
+    <line x1="22" y1="28" x2="22" y2="36"/>
+    <path d="M14 12 L20 18 L14 24" stroke="#ff6b1a" stroke-width="1.5" fill="none"/>
+    <line x1="22" y1="24" x2="30" y2="24" stroke="#00d4c8" stroke-width="1.5"/>
+  `);
+}
+function cardsSVG() {
+  return makeSVG(`
+    <rect x="8" y="8" width="20" height="28" rx="3" fill="rgba(255,107,26,0.15)" stroke="#ff6b1a" stroke-width="2" transform="rotate(-10 18 22)"/>
+    <rect x="14" y="8" width="20" height="28" rx="3" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2" transform="rotate(5 24 22)"/>
+    <text x="18" y="26" font-size="10" fill="#ff6b1a" font-weight="bold">A</text>
+    <text x="26" y="26" font-size="8" fill="#00d4c8">♠</text>
+  `);
+}
+function casinoSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="22" r="14" stroke="#ff6b1a" stroke-width="2" fill="rgba(255,107,26,0.05)"/>
+    <circle cx="22" cy="22" r="10" stroke="#00d4c8" stroke-width="1.5" fill="none"/>
+    <circle cx="22" cy="22" r="2" fill="#ff6b1a" stroke="none"/>
+    <line x1="22" y1="8" x2="22" y2="14"/>
+    <line x1="22" y1="30" x2="22" y2="36"/>
+    <line x1="8" y1="22" x2="14" y2="22"/>
+    <line x1="30" y1="22" x2="36" y2="22"/>
+  `);
+}
+function clubSVG() {
+  return makeSVG(`
+    <circle cx="22" cy="10" r="4" fill="#ff6b1a" stroke="none"/>
+    <path d="M18 14 L12 28 L32 28 L26 14 Z" fill="rgba(255,107,26,0.3)" stroke="#ff6b1a" stroke-width="1.5"/>
+    <line x1="22" y1="28" x2="22" y2="38"/>
+    <circle cx="16" cy="36" r="3" fill="#00d4c8" stroke="none"/>
+    <circle cx="28" cy="38" r="2" fill="#ff6b1a" stroke="none"/>
+    <circle cx="10" cy="22" r="2" fill="#00d4c8" stroke="none"/>
+    <circle cx="34" cy="18" r="2" fill="#ff6b1a" stroke="none"/>
+    <circle cx="8" cy="32" r="1.5" fill="#00d4c8" stroke="none"/>
+    <circle cx="36" cy="30" r="1.5" fill="#ff6b1a" stroke="none"/>
+  `);
+}
+function snacksSVG() {
+  return makeSVG(`
+    <path d="M10 14 Q22 6 34 14 L34 34 Q22 40 10 34 Z" fill="rgba(255,107,26,0.1)" stroke="#ff6b1a" stroke-width="2"/>
+    <circle cx="16" cy="22" r="3" fill="#ff6b1a" stroke="none"/>
+    <circle cx="22" cy="18" r="3" fill="#00d4c8" stroke="none"/>
+    <circle cx="28" cy="22" r="3" fill="#ff6b1a" stroke="none"/>
+    <circle cx="22" cy="28" r="3" fill="#00d4c8" stroke="none"/>
+    <path d="M10 14 Q22 10 34 14" stroke="#ff6b1a" stroke-width="1" fill="none"/>
+  `);
+}
+function sleepSVG() {
+  return makeSVG(`
+    <rect x="4" y="26" width="36" height="12" rx="6" fill="rgba(0,212,200,0.1)" stroke="#00d4c8" stroke-width="2"/>
+    <circle cx="14" cy="26" r="7" fill="rgba(26,38,64,0.9)" stroke="#00d4c8" stroke-width="2"/>
+    <path d="M20 14 Q28 10 36 14" stroke="#ff6b1a" stroke-width="2" fill="none"/>
+    <path d="M24 10 Q30 6 36 10" stroke="#ff6b1a" stroke-width="1.5" fill="none"/>
+    <text x="18" y="36" font-size="7" fill="#00d4c8" letter-spacing="1">Z Z Z</text>
+  `);
+}
+
+// ============================
+// RENDER ACTIVITY CARDS
+// ============================
+function renderCards(category, gridId) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  activities[category].forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'activity-card reveal';
+    card.style.transitionDelay = `${i * 0.04}s`;
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        <img src="${item.img}" 
+             alt="${item.label}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="placeholder-svg" style="display:none;">${item.svg}</div>
+      </div>
+      <div class="card-label">${item.label}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+renderCards('sports', 'grid-sports');
+renderCards('outdoor', 'grid-outdoor');
+renderCards('training', 'grid-training');
+renderCards('party', 'grid-party');
+
+// ============================
+// TAB SWITCHING
+// ============================
+const tabBtns = document.querySelectorAll('.tab-btn');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + target).classList.add('active');
+    // Re-trigger reveal for newly shown cards
+    setTimeout(triggerReveal, 50);
+  });
+});
+
+// ============================
+// SCROLL REVEAL
+// ============================
+function triggerReveal() {
+  const reveals = document.querySelectorAll('.reveal:not(.visible)');
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', triggerReveal, { passive: true });
+triggerReveal(); // on load
+
+// Run again after a moment for above-the-fold elements
+setTimeout(triggerReveal, 200);
+</script>
+
+
+</body></html>
